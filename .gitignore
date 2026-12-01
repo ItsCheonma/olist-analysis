@@ -1,0 +1,11 @@
+# Data mentah (besar, jangan di-upload)
+data/
+*.csv
+
+# File sistem dan editor
+Thumbs.db
+.vscode/
+
+# Python / Jupyter
+.ipynb_chekpoints/
+__pycaches__/
