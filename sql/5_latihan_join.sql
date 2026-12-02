@@ -88,9 +88,9 @@ SELECT o.order_status, COUNT(*)
 FROM orders o
 LEFT JOIN order_items oi
 	ON o.order_id = oi.order_id
+WHERE oi.order_id IS NULL
 GROUP BY 1
 ORDER BY 2 DESC;
-
 
 -- 8
 -- Dari order_items LEFT JOIN products, adakah item yang product_category_name-nya NULL? Jika ada, berapa jumlahnya?
