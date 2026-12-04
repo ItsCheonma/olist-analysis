@@ -1,0 +1,23 @@
+-- Analisis keterlambatan pengiriman
+
+-- DEFINISI
+-- 1.	Pesanan yang dianalisis mencakup pesanan dengan status 'delivered' dan 'tanggal sampai' ke tangan konsumen terisi.
+-- 2.	Pesanan akan dikategorikan sebagai terlambat oleh 2 kriteria:
+--			A.	Apabila 'tanggal sampai' melebihi estimasi.
+--			B.	Apabila batas estimasi sangat longgar, maka akan dihitung berdasarkan lama pengiriman sebenarnya (pembelian - pesanan sampai).
+--				Batas 'lambat' akan ditentukan setelah melihat sebaran data.
+-- 3.	Keterlambatan akan dihitung dengan satuan hari kalender. Pesanan dihitung terlambat apabila selisih 'tanggal sampai' dan estimasinya
+--		lebih dari 0, dengan kriteria berikut:
+--			- Selisih 'tanggal sampai' dan estimasi negatif	-> lebih cepat.
+--			- Selisih 'tanggal sampai' dan estimasi 0		-> tepat waktu
+--			- Selisih 'tanggal sampai' dan estimasi 1 - 3 hari	-> sedikit terlambat
+--			- Selisih 'tanggal sampai' dan estimasi 4 - 7 hari	-> terlambat
+--			- Selisih 'tanggal sampai' dan estimasi > 7 hari	-> sangat terlambat
+-- 4. 	Data janggal akan terlebih dahulu dianalisa apakah data masuk akal. Jika iya, maka data tetap akan dimasukkan ke dalam hitungan.
+--		Jika tidak, maka akan dikecualikan.
+--		Temuan data janggal:
+--			- Pesanan sampai sebelum dibeli: diperiksa, tidak ditemukan.
+--			- 23 pesanan dengan tanggal kurir setelah tanggal sampai: dipertahankan, dengan asumsi terlambat mengisi tanggal.
+--			- 629 pesanan sampai 1 hari dan 1 pesanan sampai 0 hari: wajar, dipertahankan.
+--			- Estimasi esktrem [5 pesanan > 3 bulan | 30 pesanan > 2 bulan]: dipertahankan, dicatat sebagai batasa.
+-- 5.	Unit analisis berupa pesanan, bukan barang.
