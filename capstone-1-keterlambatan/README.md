@@ -17,6 +17,7 @@ PostgreSQL, pgAdmin4, Git
 
 ## Chart
 ![Late order rate by purchase month](images/late_pct_per_month.png)
+
 ![Late order rate by product category](images/late_per_category.png)
 
 ## Approach
