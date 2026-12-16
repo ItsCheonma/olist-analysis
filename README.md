@@ -19,7 +19,7 @@ SQL analysis of a Brazilian e-commerce dataset to answer three business question
 1. Investigate what drove the peaks in November 2017, February 2018 and March 2018 (logistics capacity, regions, or specific sellers). Because the pattern is not category-specific, look at platform-level causes first, and consider more realistic delivery estimates for similar periods.
 2. Most customers buy only once, so a repeat-purchase program (for example, a post-purchase coupon) is worth testing, starting with the highest-revenue categories.
 
-The full late delivery analysis, including charts, is in [capstone-1-keterlambatan](capstone-1-olist/README.md).
+The full late delivery analysis, including charts, is in [capstone-1-olist](capstone-1-olist/README.md).
 
 ## Method and Definitions
 
@@ -46,7 +46,8 @@ The full late delivery analysis, including charts, is in [capstone-1-keterlambat
 │   ├── Analisa_Keterlambatan.sql      Late delivery analysis and top revenue category
 │   ├── Analisa_Cohort_Retention.sql   Cohort retention, repeat purchase rate and month-1 retention
 │   ├── images/                        Charts used in the capstone README
-│   └── README.md                      Detailed late delivery write-up
+│   ├── README.md                      Detailed late delivery write-up
+│   └── retention_heatmap.py		   Retention heatmap script
 ├── sql/                               SQL practice exercises, numbered by topic
 ├── .gitignore
 └── README.md
