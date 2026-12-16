@@ -110,7 +110,7 @@ FROM shipping_estimate_gap
 WHERE delay_gap = 188;
 
 -- Menampilkan pesanan dengan lama pengiriman 210 hari
-WITH shipping_gap AS (
+WITH shipping_gap AS(
 	SELECT	order_purchase_timestamp,
 			order_estimated_delivery_date,
 			order_delivered_customer_date,
@@ -215,7 +215,8 @@ SELECT
 	PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY estimate_days) AS median_estimate_days
 FROM shipping
 GROUP BY month_names
-ORDER BY total_late DESC;
+ORDER BY total_late DESC
+LIMIT 1;
 
 -- Menghitung jumlah keterlambatan dan mengkategorikan berdasarkan kategori item
 WITH shipping_estimate_gap AS (
@@ -251,6 +252,25 @@ JOIN category c
 GROUP BY c.product_category
 ORDER BY quantity, late_pct DESC;
 
+-- Menghitung kategori dengan revenue terbesar by revenue
+WITH product_translation AS(
+	SELECT pt.product_category_name_english AS product_category, p.product_id
+	FROM products p
+	JOIN product_category_name_translation pt
+		ON pt.product_category_name = p.product_category_name
+)
+SELECT	pt.product_category,
+		SUM(oi.price) AS revenue,
+		ROUND(100.0 * SUM(oi.price) / SUM(SUM(oi.price)) OVER(), 2) revenue_pct
+FROM order_items oi
+JOIN product_translation pt
+	ON pt.product_id = oi.product_id
+JOIN orders o
+	ON o.order_id = oi.order_id
+WHERE order_status = 'delivered'
+GROUP by pt.product_category
+ORDER BY revenue DESC
+LIMIT 1;
 
 
 
