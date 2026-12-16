@@ -4,7 +4,7 @@ import seaborn as sns
 import matplotlib.pyplot as plt
 
 base = Path(__file__).parent
-df = pd.read_csv(base / 'cohort_retention_table.csv')
+df = pd.read_csv(base / 'data' / 'cohort_retention_table.csv')
 
 df['cohort_months'] = pd.to_datetime(df['cohort_months'])
 
@@ -24,6 +24,6 @@ plt.title('Monthly retention by cohort (%)')
 plt.xlabel('Months since first purchase')
 plt.ylabel('Cohort (month of first purchase)')
 
-output = base.parent / 'capstone-1-keterlambatan' / 'images' / 'retention_heatmap.png'
+output = base / 'images' / 'retention_heatmap.png'
 plt.savefig(output, dpi=150, bbox_inches='tight')
 plt.show()
