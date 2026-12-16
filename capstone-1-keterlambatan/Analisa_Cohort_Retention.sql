@@ -69,3 +69,73 @@ SELECT	cohort_months,
 FROM retention
 GROUP BY cohort_months
 ORDER BY cohort_months;
+
+
+--		##REPEAT PURCHASE RATE##
+WITH months AS(
+	SELECT	c.customer_unique_id,
+			DATE_TRUNC('month', o.order_purchase_timestamp) AS order_months
+	FROM orders o
+	JOIN customers c
+		ON c.customer_id = o.customer_id
+), cohort AS(
+	SELECT	customer_unique_id,
+			MIN(order_months) AS cohort_months,
+			COUNT(*) AS total_orders			--	-> jumlah pembelian per unique id pelanggan
+	FROM months
+	GROUP BY customer_unique_id
+)
+SELECT	COUNT(*) AS cohort_size,				--	-> jumlah pelanggan di tiap cohort month
+		SUM(CASE WHEN total_orders > 1 THEN 1 ELSE 0 END) AS repeat_customer,
+		ROUND(100.0 * SUM(CASE WHEN total_orders > 1 THEN 1 ELSE 0 END)
+			/ COUNT(*), 2
+		) AS repeat_purchase_rate
+FROM cohort;
+
+-- Persentase pelanggan di bulan index ke-1
+WITH months AS(				-- Mengambil unique id tiap pelanggan beserta bulan tiap pembelian.
+	SELECT	c.customer_unique_id,
+			DATE_TRUNC('month', o.order_purchase_timestamp)::DATE AS order_months
+	FROM orders o
+	JOIN customers c
+		ON c.customer_id = o.customer_id
+	WHERE o.order_status = 'delivered'
+), cohort AS(				-- Mencari bulan pembelian pertama tiap pelanggan.
+	SELECT	customer_unique_id,
+			MIN(order_months) AS cohort_months
+	FROM months
+	GROUP BY customer_unique_id
+), cohort_data AS(			-- Menghitung month index setiap pembelian untuk setiap unique id.
+	SELECT	m.customer_unique_id,
+			c.cohort_months,
+			m.order_months,
+			(EXTRACT(YEAR FROM m.order_months) - EXTRACT(YEAR FROM c.cohort_months)) * 12
+				+ (EXTRACT(MONTH FROM m.order_months) - EXTRACT(MONTH FROM c.cohort_months))
+			AS month_index
+	FROM cohort c
+	JOIN months m
+		ON m.customer_unique_id = c.customer_unique_id
+), customer_per_month AS(	-- Menghitung total unique id di setiap month index.
+	SELECT	cohort_months,
+			month_index,
+			COUNT(DISTINCT customer_unique_id) AS cohort_counts
+	FROM cohort_data
+	GROUP BY cohort_months, month_index
+), retention AS(			-- Menghitung retensi.
+	SELECT	cohort_months,
+			month_index,
+			cohort_counts,
+			ROUND(100.0 * cohort_counts
+				/ FIRST_VALUE(cohort_counts) OVER(		-- Menghitung cohort size
+					PARTITION BY cohort_months
+					ORDER BY month_index), 2
+			) AS retention_pct
+	FROM customer_per_month
+)
+SELECT	SUM(cohort_counts) FILTER(WHERE month_index = 0) AS total_m0,
+		SUM(cohort_counts) FILTER(WHERE month_index = 1) AS total_m1,
+		ROUND(100.0 * SUM(cohort_counts) FILTER(WHERE month_index = 1)
+			/ SUM(cohort_counts) FILTER(WHERE month_index = 0), 2
+		) AS m1_pct
+FROM retention
+WHERE cohort_months BETWEEN '2017-01-01' AND '2018-07-01'
