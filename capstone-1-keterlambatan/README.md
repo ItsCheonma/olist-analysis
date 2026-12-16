@@ -20,6 +20,8 @@ PostgreSQL, pgAdmin4, Git
 
 ![Late order rate by product category](images/late_per_category.png)
 
+![Retention Heatmap](images/retention_heatmap.png)
+
 ## Approach
 1. Define scope and "late" (delivered date vs. estimated date, in calendar days).
 2. Check quality and anomalies.
