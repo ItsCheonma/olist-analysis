@@ -1,7 +1,7 @@
 # Capstone 1: Late Delivery Analysis
 
 ## Business question
-How serious is the late delivery problem, when does it peak, and wich product categories are affected most?
+How serious is the late delivery problem, when does it peak, and which product categories are affected most?
 
 ## Dataset
 Olist Brazilian E-Commerce public dataset (delivered orders with a delivery date: 96,470 orders).
@@ -12,10 +12,10 @@ PostgreSQL, pgAdmin4, Git
 ## Key findings
 - 6,534 orders (6.77%) arrived after the estimated date, and 43.8% of those were more than 7 days late.
 - Late rates peak for orders placed in Nov 2017 (12.40%), Feb 2018 (14.13%) and Mar 2018 (18.96%), other months stay below 7.5%.
-- Late rates are fairly uniform across large categories (4.32%-8.05%), wich points to a platform-wide cause rather than a single category (hypothesis, not tested).
+- Late rates are fairly uniform across large categories (4.32%-8.05%), which points to a platform-wide cause rather than a single category (hypothesis, not tested).
 - Estimates are loose: about 92% of orders arrive earlier than estimated, so a low late rate does not mean fast delivery (median delivery time is 10 days, and 1 of 10 orders takes more than 23 days).
 
-## Chart
+## Charts
 ![Late order rate by purchase month](images/late_pct_per_month.png)
 
 ![Late order rate by product category](images/late_per_category.png)
@@ -34,4 +34,4 @@ Full definition, sanity checks, findings and limitations are documented in [Anal
 - Orders with multiple categories are counted in each category.
 
 ## Future work
-Seperate slower deliveries from tighter estimates, category x month breakdown, customer region, and review scores.
+Separate slower deliveries from tighter estimates, category x month breakdown, customer region, and review scores.
